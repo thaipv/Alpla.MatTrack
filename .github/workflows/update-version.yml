@@ -1,0 +1,40 @@
+name: Auto Update version.json on Release
+
+on:
+  release:
+    types: [published] # Chỉ chạy khi bạn bấm Publish release chính thức
+
+jobs:
+  update-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main # Đổi thành 'master' nếu nhánh chính của bạn tên là master
+
+      - name: Update version.json
+        run: |
+          # Lấy tên tag của bản release (ví dụ: v1.0.5)
+          TAG_NAME="${{ github.event.release.tag_name }}"
+          
+          # Tùy chọn: Bỏ chữ 'v' ở đầu nếu bạn chỉ muốn lấy số (ví dụ: 1.0.5)
+          # Nếu muốn giữ nguyên 'v1.0.5', hãy xóa dòng dưới và dùng $TAG_NAME ở dưới
+          CLEAN_VERSION="${TAG_NAME#v}"
+          
+          # Tạo hoặc ghi đè nội dung file version.json
+          cat <<EOF > version.json
+          {
+            "version": "$CLEAN_VERSION",
+            "tag": "$TAG_NAME",
+            "updated_at": "$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+          }
+          EOF
+
+      - name: Commit and Push changes
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add version.json
+          git commit -m "chore: update version.json to ${{ github.event.release.tag_name }} [skip ci]"
+          git push
