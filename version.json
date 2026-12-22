@@ -4,9 +4,17 @@
             "AppName": "MatTrack",
             "Author": "thaipv",
             "Website": "https://github.com/thaipv/Alpla.MatTrack",
-            "LatestVersion": "3.3.3"
+            "LatestVersion": "3.3.4"
         },
         "Versions": [
+            {
+                "VersionCode": "3.3.4",
+                "ReleaseDate": "2026-12-22",
+                "Description": "v3.3.4",
+                "UpdateNotes": [
+                    "Thử nghiệm tiến trình 'Update version.yaml' của GitHub tự động sửa phiên bản và ghi chú phát hành khi Release phiên bản mới"
+                ]
+            },
             {
                 "VersionCode": "1.0.2",
                 "ReleaseDate": "2025-05-05",
