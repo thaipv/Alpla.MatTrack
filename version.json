@@ -10,7 +10,7 @@
             {
                 "VersionCode": "3.3.4",
                 "ReleaseDate": "2026-12-22",
-                "Description": "v3.3.4",
+                "Description": "Phát hành phiên bản 3.3.4",
                 "UpdateNotes": [
                     "Thử nghiệm tiến trình 'Update version.yaml' của GitHub tự động sửa phiên bản và ghi chú phát hành khi Release phiên bản mới"
                 ]
