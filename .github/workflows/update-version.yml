@@ -16,7 +16,6 @@ jobs:
       - name: Update version.json
         env:
           TAG_NAME: ${{ github.event.release.tag_name }}
-          RELEASE_TITLE: ${{ github.event.release.name }}
           RELEASE_BODY: ${{ github.event.release.body }}
           PUBLISHED_AT: ${{ github.event.release.published_at }}
         run: |
@@ -29,13 +28,12 @@ jobs:
           raw_tag = os.environ.get("TAG_NAME", "").strip()
           version_code = raw_tag.lstrip("vV") # Bỏ chữ 'v' nếu tag dạng v3.3.3 -> 3.3.3
           
-          # Lấy ngày phát hành theo định dạng YYYY-MM-DD (giờ Việt Nam UTC+7 hoặc UTC)
+          # Lấy ngày phát hành theo định dạng YYYY-MM-DD
           published_at = os.environ.get("PUBLISHED_AT", "")
           release_date = published_at[:10] if published_at else ""
 
-          # Lấy tiêu đề Release làm Description (nếu để trống sẽ tự tạo câu mặc định)
-          title = os.environ.get("RELEASE_TITLE", "").strip()
-          description = title if title else f"Phát hành phiên bản {version_code}"
+          # Luôn cố định Description theo cú pháp mặc định
+          description = f"Phát hành phiên bản {version_code}"
 
           # Tách từng dòng trong nội dung Release làm mảng UpdateNotes
           body = os.environ.get("RELEASE_BODY", "")
@@ -70,7 +68,7 @@ jobs:
           versions.insert(0, new_entry)
           sw_update["Versions"] = versions
 
-          # 5. Lưu lại file giữ nguyên tiếng Việt có dấu (ensure_ascii=False)
+          # 5. Lưu lại file giữ nguyên tiếng Việt có dấu
           with open("version.json", "w", encoding="utf-8") as f:
               json.dump(data, f, ensure_ascii=False, indent=4)
               f.write("\n")
