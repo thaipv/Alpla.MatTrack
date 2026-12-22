@@ -1,12 +1,9 @@
 ## Commit Message Instructions
-When generating git commit messages, ALWAYS write them bilingually in English and Vietnamese (Tiếng Việt) using the following format:
+When generating a commit message, you MUST ALWAYS generate BOTH a summary title AND a detailed extended description body separated by a blank line. NEVER output only a single-line title, even for small changes.
 
-<type>(<scope>): <English summary> | <Tóm tắt tiếng Việt>
+Format strictly as follows:
 
-- <English detail 1> (<Chi tiết tiếng Việt 1>)
-- <English detail 2> (<Chi tiết tiếng Việt 2>)
+<type>: <English summary> | <Tóm tắt tiếng Việt>
 
-Rules:
-- Keep the commit title under 80 characters if possible.
-- Use standard Conventional Commits types (feat, fix, docs, style, refactor, chore).
-- Ensure both languages convey the exact same technical meaning clearly and concisely.
+- <English detail explaining what changed and why> (<Chi tiết tiếng Việt giải thích thay đổi gì và tại sao>)
+- <English impact or technical note> (<Tác động hoặc ghi chú kỹ thuật bằng tiếng Việt>)
