@@ -1,9 +1,21 @@
-## Commit Message Instructions
-When generating a commit message, you MUST ALWAYS generate BOTH a summary title AND a detailed extended description body separated by a blank line. NEVER output only a single-line title, even for small changes.
+## Commit Message & Extended Description Rules
 
-Format strictly as follows:
+You MUST generate ALL commit content (both the Commit summary title AND the Extended description body) bilingually in English and Vietnamese. Never output English-only text in the extended description.
 
+### 1. Commit Summary Title Format:
 <type>: <English summary> | <Tóm tắt tiếng Việt>
 
-- <English detail explaining what changed and why> (<Chi tiết tiếng Việt giải thích thay đổi gì và tại sao>)
-- <English impact or technical note> (<Tác động hoặc ghi chú kỹ thuật bằng tiếng Việt>)
+### 2. Extended Description Body Format:
+The extended description MUST contain two clearly separated sections (English first, followed by Vietnamese) using this exact template:
+
+[EN]
+- <Detailed explanation of what changed and why in English>
+- <Technical details or impact in English>
+
+[VI]
+- <Giải thích chi tiết nội dung thay đổi và lý do bằng tiếng Việt>
+- <Chi tiết kỹ thuật hoặc tác động bằng tiếng Việt>
+
+Strict Constraints:
+- Do NOT omit the [VI] section in the extended description.
+- Both [EN] and [VI] sections must contain the exact same bullet points and meaning.
